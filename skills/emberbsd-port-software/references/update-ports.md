@@ -21,7 +21,7 @@ These Python tools do not call an LLM or replace pkgsrc.
 13. Submit tested shared repairs through the authorized contribution channel.
 
 Follow the [package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions).
-A revision change makes every build host build or repackage the package again.
+A revision change makes every build host build the package again.
 Use a conditional revision for a change to one role or one architecture.
 Keep the revision for test, documentation, license-text and alignment changes.
 Keep consumer revisions when the provider ABI is unchanged.
