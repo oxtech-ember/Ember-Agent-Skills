@@ -24,6 +24,10 @@ Use the [workspace workflow](workflow.md) when source preparation or a sysroot b
 Report signature, integrity, and network failures distinctly; repair them before continuing binary installation.
 Keep signature and integrity checks enabled.
 
+Install the compiler set with `ember-sdk install --set sdk-c --target TARGET`.
+The set also installs ccache. Clang cross builds in the Ports source path compile through it and fail without it.
+After an SDK update, repeat that command on an existing host. The first build then rebuilds once.
+
 Share the native prefix and package cache across tasks.
 Keep one sysroot per target/ABI.
 Reuse the compatible host toolchain across targets.
