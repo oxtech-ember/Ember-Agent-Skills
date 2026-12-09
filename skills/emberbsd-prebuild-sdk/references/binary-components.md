@@ -26,7 +26,9 @@ Keep signature and integrity checks enabled.
 
 Install the compiler set with `ember-sdk install --set sdk-c --target TARGET`.
 The set also installs ccache. Clang cross builds in the Ports source path compile through it and fail without it.
-After an SDK update, repeat that command on an existing host. The first build then rebuilds once.
+After updating Ports, run `ember-sdk install --set sdk-c` on an existing host.
+
+The first build after the change rebuilds once.
 
 Share the native prefix and package cache across tasks.
 Keep one sysroot per target/ABI.
