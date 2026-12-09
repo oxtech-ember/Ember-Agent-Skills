@@ -35,7 +35,7 @@ Include affected direct and transitive consumers when updating the graph.
 Change a consumer revision only when its installed files change.
 Remove replaced versions from the active graph after their consumers pass.
 After concurrent changes, the merged Git tree gives a new input key.
-Rebuild and test the affected consumers for that key.
+Build and test the consumers whose reuse key changed.
 A conflict-free text merge does not prove compatibility.
 
 Verify the normal build from a clean source revision with documented prerequisites.

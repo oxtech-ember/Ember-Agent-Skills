@@ -1,6 +1,7 @@
 # Runtime and stream checks
 
-Rebuild direct and transitive consumers after a compiler or library change.
+`cross-bulk.sh` rebuilds a consumer only when a provider interface or the compiler changes.
+Test direct and transitive consumers after a compiler or library change.
 Inspect target `DT_NEEDED` entries with `readelf`.
 Inspect actually loaded libraries with target `ldd` or loader diagnostics.
 Test exceptions and object exchange across shared-library boundaries.
