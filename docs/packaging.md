@@ -10,7 +10,6 @@ These primary references were checked on **2026-10-08**.
 Agent Plugins format version. The package's release version is a separate
 field. Each of the nine task skills lives in `skills/<name>/`.
 Each directory contains its own `SKILL.md`, references, metadata, and icon.
-The legacy repository guide is a short selector.
 
 This repository also supplies optional client metadata:
 

@@ -2,7 +2,7 @@
 
 Task-specific instructions for AI agents working on [EmberBSD](https://github.com/oxtech-ember/EmberBSD).
 The package uses [Agent Plugins](https://agent-plugins.org/) and [Agent Skills](https://agentskills.io/specification).
-Version **0.4.40** contains nine independently installable skills.
+Version **0.4.41** contains nine independently installable skills.
 
 Read the [EmberBSD Developer Guide](https://github.com/oxtech-ember/EmberBSD-Docs/blob/main/README.md)
 for architecture, module boundaries and configuration.
@@ -20,8 +20,7 @@ for architecture, module boundaries and configuration.
 | [`emberbsd-maintain-skills`](skills/emberbsd-maintain-skills/SKILL.md) | Maintain AI instructions, task boundaries, and client metadata |
 
 Each entry has a narrow task description and its own references, client metadata,
-and icon. The old repository-guide name remains a short selector. Its previous
-reference paths remain as small migration notes. No skill requires sibling files.
+and icon. No skill requires sibling files.
 Descriptions and procedures use simplified English in the style of ASD-STE100.
 See the [authoring rules](docs/skill-writing.md) for limits and verification boundaries.
 
