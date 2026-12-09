@@ -16,8 +16,7 @@ Provide an owning public procedure when the other skill can be absent.
 Make the skill usable with public documentation and user-selected local inputs.
 Link build reuse rules to the common [input key rule](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
 Use the recorded Git hash or input key as the input identity.
-Require a causal regression test only for a logic or behavior fix.
-For a trivial order, typo, or path fix, verify the corrected text or operation directly.
+Apply the [regression test rule](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#regression-tests).
 Route hardware, SoC, bootloader, layout, and current support guidance to DevBoards.
 Keep OS mechanism documentation beside its subsystem.
 Route common build orchestration, sysroots, and release kits to SDK.

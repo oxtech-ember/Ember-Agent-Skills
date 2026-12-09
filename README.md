@@ -49,9 +49,7 @@ Select tools, components and sysroots by the SDK [tool selection policy](https:/
 Include direct, transitive, and build dependencies when checking versions and affected consumers.
 Adapt consumers instead of adding old versions or copying patches into each application.
 Keep reusable repairs and regressions at their owning public source.
-Add a causal regression test for a logic or behavior fix.
-A trivial fix needs no regression test: step order, typos, paths, and similar mechanical corrections.
-Such tests cost time and add no value.
+Tests and analysis follow [CONTRIBUTING section 4](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#4-implement-and-verify); review follows [section 5](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#5-review-and-integrate).
 The [dependency workflow](skills/emberbsd-port-software/references/shared-dependencies.md) separates local preparation from public availability.
 
 EmberBSD welcomes pull requests from external users.
@@ -61,9 +59,6 @@ Respect a refusal and keep private application material outside the patch.
 Installing these skills grants no upstream write or merge permission.
 A local repair or pending PR is not a released fix.
 
-Development checks cover Cppcheck, Clang Static Analyzer (GCC `-fanalyzer` for explicit GCC profiles), and Valgrind Memcheck.
-The guidance includes upstream-versus-patch comparisons for ports, justified suppressions,
-and explicit platform limits. Kernel contracts and hardware acceptance remain separate.
 Version and dependency migrations use a small pilot, explicit behavior contracts,
 independent comparisons, and negative controls for the tests and comparator.
 The port skill also covers agent-driven updates with the Ports collector and SDK planner.

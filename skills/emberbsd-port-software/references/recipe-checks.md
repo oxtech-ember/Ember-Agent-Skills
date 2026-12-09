@@ -37,28 +37,8 @@ Keep device writes within the requested scope.
 
 ## Source and memory analysis
 
-Run Cppcheck on C/C++ sources in the pinned upstream release and the patched port.
-Compare findings before and after patches with equivalent target settings.
-Separate inherited findings from errors introduced by the port.
+Apply the [source and memory analysis rules](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#source-and-memory-analysis).
 Keep reusable fixes and regression checks in Ports.
-Use actual target headers, macros, ABI, and compile options, preferably from a compilation database.
-Add Clang Static Analyzer; use GCC `-fanalyzer` only for explicit GCC profiles.
-Check analyzer support in the selected compiler version.
-Run executable tests with Valgrind Memcheck on a supported platform.
-Enable leak and uninitialized-value checks with a nonzero error exit status.
-Valgrind checks execution, not source text.
-If Valgrind is unavailable, record the platform gap and applicable ASan/UBSan or kernel checks.
-Name substitute checks. Report actual Valgrind results separately.
-Fix confirmed defects with regressions.
-Track unresolved inherited findings with their owner and impact.
-Keep diagnostic categories enabled. Explain each narrowly targeted suppression.
-Record tool versions, commands, scope, findings, and untested paths.
-Static analysis and memory checks supplement runtime and hardware acceptance.
-
-Tool references: [Cppcheck](https://cppcheck.sourceforge.io/manual.html),
-[GCC analyzer](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html),
-[Clang analyzer](https://clang.llvm.org/docs/ClangStaticAnalyzer.html),
-and [Valgrind platforms](https://valgrind.org/info/platforms.html).
 
 ## One package stack
 

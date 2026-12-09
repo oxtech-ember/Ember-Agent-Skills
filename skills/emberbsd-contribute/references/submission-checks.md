@@ -16,8 +16,6 @@ Submit through an authorized fork or topic branch after the required checks.
 Without publication permission, present the ready patch and evidence before requesting it.
 Respect a refusal without claiming the repair is publicly available.
 
-Retain a failing-before and passing-after causal regression for a logic or behavior repair.
-Trivial fixes need none.
 A port needs build, installed-consumer, and runtime evidence.
 A package claim also needs install, remove, and reinstall checks.
 Documentation needs command and link checks.
@@ -47,24 +45,5 @@ Tests do not replace the accepting project's approval.
 
 ## Source and memory analysis
 
-For C/C++ changes, include Cppcheck results for the affected source and tests.
-For ports, compare the pinned upstream sources with the patched sources.
+Apply the [source and memory analysis rules](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#source-and-memory-analysis).
 For documentation-only changes, check the text, commands, and links.
-Use actual target headers, macros, ABI, and compile options, preferably from a compilation database.
-Add Clang Static Analyzer; use GCC `-fanalyzer` only for explicit GCC profiles.
-Check analyzer support in the selected compiler version.
-Run executable tests with Valgrind Memcheck on a supported platform.
-Enable leak and uninitialized-value checks with a nonzero error exit status.
-Valgrind checks execution, not source text.
-If Valgrind is unavailable, record the platform gap and applicable ASan/UBSan or kernel checks.
-Name substitute checks. Report actual Valgrind results separately.
-Fix confirmed defects with regressions.
-Track unresolved inherited findings with their owner and impact.
-Keep diagnostic categories enabled. Explain each narrowly targeted suppression.
-Record tool versions, commands, scope, findings, and untested paths.
-Static analysis and memory checks supplement runtime and hardware acceptance.
-
-Tool references: [Cppcheck](https://cppcheck.sourceforge.io/manual.html),
-[GCC analyzer](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html),
-[Clang analyzer](https://clang.llvm.org/docs/ClangStaticAnalyzer.html),
-and [Valgrind platforms](https://valgrind.org/info/platforms.html).

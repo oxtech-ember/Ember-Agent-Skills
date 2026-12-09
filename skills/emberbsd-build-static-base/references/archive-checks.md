@@ -29,24 +29,6 @@ Recorded static sshd, public-key login, dhcpcd, and WPA3/SAE results qualify onl
 
 ## Source and memory analysis
 
-For changed C/C++ base components, run Cppcheck on the selected sources.
+Apply the [source and memory analysis rules](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#source-and-memory-analysis).
 Compare imported source findings before and after portability patches.
 Static linkage alone does not prove memory safety.
-Use actual target headers, macros, ABI, and compile options, preferably from a compilation database.
-Add Clang Static Analyzer; use GCC `-fanalyzer` only for explicit GCC profiles.
-Check analyzer support in the selected compiler version.
-Run executable tests with Valgrind Memcheck on a supported platform.
-Enable leak and uninitialized-value checks with a nonzero error exit status.
-Valgrind checks execution, not source text.
-If Valgrind is unavailable, record the platform gap and applicable ASan/UBSan or kernel checks.
-Name each substitute check. Report any Valgrind run separately with its actual result.
-Fix confirmed defects with regressions.
-Track unresolved inherited findings with their owner and impact.
-Keep diagnostic categories enabled. Explain each narrowly targeted suppression.
-Record tool versions, commands, scope, findings, and untested paths.
-Static analysis and memory checks supplement runtime and hardware acceptance.
-
-Tool references: [Cppcheck](https://cppcheck.sourceforge.io/manual.html),
-[GCC analyzer](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html),
-[Clang analyzer](https://clang.llvm.org/docs/ClangStaticAnalyzer.html),
-and [Valgrind platforms](https://valgrind.org/info/platforms.html).
