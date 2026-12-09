@@ -42,9 +42,8 @@ Independent applications keep their own conventions, language, license, and publ
 Keep the application's existing instructions when you install skills.
 
 Reuse one current Ports recipe and patch set for each shared dependency.
-Change a package revision only when the installed files of that package change.
-Reuse builds, stages, and evidence by the [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) alone.
-Reuse the recorded Git hash or input key as the input identity.
+Package revisions follow the [Ports revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions).
+Reuse of builds, stages, and evidence follows the SDK [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
 Select tools, components and sysroots by the SDK [tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 Include direct, transitive, and build dependencies when checking versions and affected consumers.
 Adapt consumers instead of adding old versions or copying patches into each application.
