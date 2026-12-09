@@ -89,7 +89,7 @@ separate temporary app-server profile reads the candidate through `plugin/read`
 and checks the resolved `composerIcon`, `logo`, `iconSmall` and `iconLarge`
 paths. It does not register a source, install or update the user's plugin, or
 execute the skill. Desktop icon rendering remains unverified. See the portable
-[manual acceptance scenarios](packaging.md#checks-and-evidence) for behavior
+[behavioral scenarios](../tests/scenarios.md) for behavior
 that package discovery cannot establish.
 
 Git distribution is separate from OpenAI's public directory. This repository

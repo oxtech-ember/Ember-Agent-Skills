@@ -214,26 +214,11 @@ The `--grok` check requires Grok Build. It installs the committed `HEAD` in a te
 It checks the installed version and every loaded skill.
 The checks enforce prose limits and skill-local links. They do not certify the
 full ASD-STE100 dictionary or prove assistant behavior, device support, or desktop rendering.
-Version **0.4.4** passed local consistency, all 21 validator regressions, native Codex
-discovery, and plugin/skill icon resolution with **Codex CLI 0.159.2** on **2026-10-15**.
-The port skill also passed standalone reference/metadata/icon checks and four CLI comparison cases.
-Five fresh-context instruction trials included the comparator fault check and correct host resource sizing;
-five controls and the original skill omitted those two requirements.
-These bounded trials do not establish general assistant reliability or downstream port acceptance.
-
-Version **0.4.5** passed package checks, 21 validator regressions, isolated skill checks, and native Codex discovery on **2026-10-15**.
-See the [DevBoards routing checks](docs/packaging.md#devboards-routing-acceptance) for evidence and limits.
-Version **0.4.6** added the Kimi Code manifest and passed package checks with 22 validator regressions on **2026-10-16**.
-See [Kimi Code manifest packaging](docs/packaging.md#kimi-code-manifest-packaging) for evidence and limits.
-Version **0.4.9** added the Grok Build catalog.
-See [Grok Build marketplace packaging](docs/packaging.md#grok-build-marketplace-packaging) for evidence and limits.
 Current guidance separates target ABIs, shares package objects, and preserves sysroot replacement safety.
 Board checks reuse stack evidence with a matching input key and cover the device layer.
 A different key requires the affected stack checks.
 
-Review the [manual scenarios](docs/packaging.md#checks-and-evidence) after behavior changes.
-See the [shared dependency contribution checks](docs/packaging.md#shared-dependency-contribution-acceptance) for version **0.4.18** and their limits.
-See the [SDK tool selection checks](docs/packaging.md#sdk-tool-selection-acceptance) for acquisition and compilation boundaries.
+Run the [behavioral scenarios](tests/scenarios.md) after behavior changes.
 
 ## License
 
