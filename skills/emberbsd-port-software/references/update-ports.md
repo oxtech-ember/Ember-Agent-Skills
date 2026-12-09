@@ -27,7 +27,8 @@ Keep the revision for test, documentation, license-text and alignment changes.
 Keep consumer revisions when the provider ABI is unchanged.
 For an external rebuild reason, add a comment on the revision line: the comment makes the package compile again.
 A comment in a shared makefile rebuilds nothing; its assignments and conditionals are inputs.
-A provider update that keeps its interface rebuilds only that provider.
+A library update that keeps its interface rebuilds only that library.
+A new version of a package with an executable, such as `moc`, rebuilds its consumers.
 A required file is met when it exists.
 A required `lib*.so.MAJOR.MINOR` is also met by a `lib*.so.MAJOR` link to an equal or newer minor.
 The [reuse key](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/profiles/common-build-tools/cross/README.md#reuse-key) lists every input.
