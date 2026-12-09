@@ -16,7 +16,8 @@ Investigate changed hashes instead of replacing expected values without evidence
 Preserve licenses and required private-fork backends.
 Use ordinary pkgsrc recipes, staging, and package tools.
 
-Use the SDK's shared CPU capacity for job limits, with an explicit developer override.
+Let `cross-bulk.sh` share the CPUs through its one [jobserver](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/package-selection.md#shared-jobserver-and-link-slots).
+Set `MAKE_JOBS_SAFE=no` or a `MAKE_JOBS.<PKGPATH>` cap only for a measured recipe fault.
 Coordinate access to a shared build host.
 Use new outputs after compiler or configuration changes.
 Keep actual exit statuses.

@@ -21,7 +21,7 @@ Keep verified upstream sources unchanged.
 Apply reusable patches through the owning Ports recipe.
 Use fresh outputs after compiler, sysroot, or configuration changes.
 Build native generators for the host and libraries for the target.
-Use the SDK's shared CPU capacity for compilation, with an explicit developer override.
+Let the `cross-bulk.sh` [jobserver and link slots](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/package-selection.md#shared-jobserver-and-link-slots) limit compilation and links.
 Use guest resources to size target execution tests.
 Complete the pilot before extending the migration to dependent components.
 Remove obsolete patches after their regression passes without them.
