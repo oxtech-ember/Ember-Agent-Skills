@@ -8,10 +8,7 @@ description: Use when building or checking a statically linked EmberBSD base set
 Read `README.ember.md` and `ember/tools/docs/aarch64-base-update.md` in the OS repository.
 Read [static build inputs](references/static-inputs.md).
 Read [archive checks](references/archive-checks.md).
-Read the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-Select native and target Clang/LLVM separately.
-Select GCC only for an explicit platform requirement.
-For compilation, reject build tools outside the selected prefix.
+Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 
 1. Select a complete target compiler and runtime.
 2. Build complete host tools with the selected native compiler.

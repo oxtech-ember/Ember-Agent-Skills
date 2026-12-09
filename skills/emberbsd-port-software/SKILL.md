@@ -23,8 +23,7 @@ Select versionless `PKGPATH` roots through the shared Ports graph. Read [package
 
 Cross-build on host; run target programs on VM or board.
 Use SDK-selected capacity for parallelism.
-Select native and target Clang/LLVM separately. Select GCC only for an explicit platform requirement.
-For compilation, reject build tools outside the selected prefix. Repair missing tools in SDK or Ports.
+Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md). Repair missing tools in SDK or Ports.
 For runtime failures, read [runtime checks](references/runtime-checks.md).
 For known failures, read the matching [compatibility case](references/compatibility-cases.md).
 

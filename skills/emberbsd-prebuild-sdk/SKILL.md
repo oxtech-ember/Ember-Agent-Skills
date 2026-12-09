@@ -22,7 +22,7 @@ Reuse a compatible native prefix and sysroot. Kernel-only work uses `emberbsd-bu
 An empty workspace does not prove that its compiler or sysroot works.
 SDK build logic and shared Python modules belong to EmberBSD-SDK.
 
-Reject build tools outside the selected prefix. Use Git or the input key as the recorded input identity.
+Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md). Use Git or the input key as the recorded input identity.
 Keep native generators separate from target files. Report host and target checks separately.
 
 Use `emberbsd-build-kernel` for kernel-only compiler work.

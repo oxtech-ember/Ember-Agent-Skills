@@ -45,15 +45,7 @@ Reuse one current Ports recipe and patch set for each shared dependency.
 Change a package revision only when the installed files of that package change.
 Reuse builds, stages, and evidence by the [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) alone.
 Reuse the recorded Git hash or input key as the input identity.
-Build with SDK tools under the [tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-Select native and target Clang/LLVM separately. Select GCC only for an explicit platform requirement.
-Prefer compatible installed components, then signed binaries from the SDK catalog.
-Build missing native tool roles from current Ports recipes.
-Prepare a sysroot only for the requested target/ABI when the task needs one.
-Select only the requested platforms and package groups.
-Initial acquisition and workspace inspection do not require a completed SDK.
-For compilation, keep selected tools inside their prefix and reject external host build-tool fallbacks.
-Check actual producer selections; a PATH change does not repair a missing shared selector.
+Select tools, components and sysroots by the SDK [tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 Include direct, transitive, and build dependencies when checking versions and affected consumers.
 Adapt consumers instead of adding old versions or copying patches into each application.
 Keep reusable repairs and regressions at their owning public source.

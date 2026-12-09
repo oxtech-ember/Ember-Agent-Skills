@@ -8,10 +8,7 @@ description: Use when creating or developing an EmberBSD application or public e
 Read the application's instructions and build files.
 Keep its language, license, and publication scope.
 Read [application checks](references/application-checks.md).
-Read the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-Select native and target Clang/LLVM separately.
-Select GCC only for an explicit platform requirement.
-For compilation, reject build tools outside the selected prefix.
+Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 
 1. Identify the target image, architecture, dependencies, and available test access.
 2. Find a matching public example.
