@@ -38,8 +38,8 @@ Use an authorized issue for a reproduced bug without a fix.
 
 Read current [pkgsrc submission rules](https://www.netbsd.org/docs/pkgsrc/submit.html).
 Read the [NetBSD AI policy](https://www.netbsd.org/developers/commit-guidelines.html) before submission.
-The 2026-10-06 policy required prior written core approval for committing LLM-generated code.
-Recheck that rule.
+It requires prior written core approval to commit LLM-generated code.
+Recheck that rule, because the policy can change.
 Disclose assistance.
 Tests do not replace the accepting project's approval.
 

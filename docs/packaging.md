@@ -2,7 +2,6 @@
 
 The canonical format is [Agent Plugins 1.0.0](https://agent-plugins.org/specification).
 Skills follow the [Agent Skills specification](https://agentskills.io/specification).
-These primary references were checked on **2026-10-08**.
 
 ## Package and client boundaries
 

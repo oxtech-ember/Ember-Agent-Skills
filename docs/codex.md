@@ -73,10 +73,7 @@ then exercised with the installed CLI's `plugin/read` app-server method. A
 successful `codex plugin list` only verifies discovery and release metadata;
 its JSON output does not expose the icon fields.
 
-## What was checked
-
-Local consistency, native discovery and native plugin/skill icon path resolution
-passed with **Codex CLI 0.159.2** on **2026-10-11** for package **0.4.1**.
+## How to check
 
 ```sh
 ruby scripts/check-package.rb --codex
