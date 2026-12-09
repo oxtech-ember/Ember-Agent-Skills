@@ -23,7 +23,10 @@ Run existing producers for ready nodes with the selected shared toolchain.
 Repair the responsible shared recipe or consumer for each failure.
 
 Change a package revision only when its installed files change; a revision change rebuilds the package on every host.
+Bump a consumer revision only for a removed provider SONAME; `scripts/compare-built-providers.py` reports it.
+Run `scripts/check-cross-revisions.py pkgsrc --base origin/main` before you push a revision change.
 The [Ports package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions) own the details and the reuse key.
+Build upstream updates in the [daily wave](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports.md#daily-upstream-wave), not one at a time.
 A required file is met when it exists.
 A required `lib*.so.MAJOR.MINOR` is also met by a `lib*.so.MAJOR` link to an equal or newer minor.
 

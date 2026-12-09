@@ -1,6 +1,7 @@
 # Runtime and stream checks
 
-`cross-bulk.sh` rebuilds a consumer when a provider interface, a tool package name or the compiler changes.
+`cross-bulk.sh` rebuilds a consumer when a provider ABI, a host tool package name or the compiler changes.
+A new provider version alone does not change its ABI.
 Test direct and transitive consumers after a compiler or library change.
 Inspect target `DT_NEEDED` entries with `readelf`.
 Inspect actually loaded libraries with target `ldd` or loader diagnostics.
