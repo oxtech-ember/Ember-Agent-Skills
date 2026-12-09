@@ -10,12 +10,13 @@ For source builds, read the [workspace workflow](references/workflow.md).
 For development OS sets, read [build profiles](references/build-profile.md).
 Read the selected SDK command's help before execution.
 
-1. Identify the build host and requested target architecture.
-2. Select the required native tools, target ABI, compiler, and runtime.
-3. Reuse compatible installed components, then obtain signed binaries from the SDK's current catalog.
-4. Build unavailable components through their common Ports or OS producers.
-5. For source work, inspect the workspace and the plan of the selected build.
-6. Reuse objects only when their [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) matches.
+Goal: a working native prefix and, when the task needs one, a sysroot for the requested target ABI.
+
+Done when the selected tools and sysroot pass their host and target checks.
+
+Acquire in this order: compatible installed components, signed catalog binaries, then Ports or OS source builds.
+For source work, inspect the workspace and the plan of the selected build.
+Reuse objects only when their [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) matches.
 
 Build only the target sysroot required for the task. Select only the requested targets and package groups.
 Reuse a compatible native prefix and sysroot. Kernel-only work uses `emberbsd-build-kernel` and needs no application sysroot.

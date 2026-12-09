@@ -9,14 +9,16 @@ Read the source package's README and packaging documents.
 Read [skill changes](references/skill-changes.md).
 For icon faults, read [icon metadata](references/icon-metadata.md).
 
-1. Identify one task and its discovery condition.
-2. Keep its entry short.
-3. Move conditional details into local references.
-4. Use simple active instructions in ASD-STE100 style.
-5. Keep fixes and executable regressions in their owning repository.
-6. Update package versions and affected client metadata.
-7. Run package checks and relevant behavior scenarios.
-8. Record the tested client and remaining gaps.
+Goal: one task per skill, found by its description, with a short entry and conditional details in local references.
+
+Done when:
+
+- package checks and the relevant behavior scenarios pass;
+- package versions and affected client metadata agree;
+- the tested client and remaining gaps are recorded.
+
+Write simple active instructions in ASD-STE100 style.
+Keep fixes and executable regressions in their owning repository.
 
 Edit the source package, not only an installed cache.
 Each skill must work without sibling directories.

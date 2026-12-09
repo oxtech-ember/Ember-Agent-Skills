@@ -10,12 +10,13 @@ Keep its language, license, and publication scope.
 Read [application checks](references/application-checks.md).
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 
-1. Identify the target image, architecture, dependencies, and available test access.
-2. Find a matching public example.
-3. Reuse current Ports dependencies and verify required interfaces in source or a released tool.
-4. Implement the application in its own repository.
-5. Run its build, tests, and smallest useful demonstration.
-6. Record host results and target results separately.
+Goal: a working application in its own repository that calls only verified EmberBSD interfaces.
+
+Done when its build, tests, and smallest useful demonstration pass.
+Record host results and target results separately.
+
+Start from a matching public example. Reuse current Ports dependencies.
+Verify each required interface in source or a released tool.
 
 SDK provides workspace tools. Stable application contracts and Runtime remain separate work.
 Call APIs confirmed in current implementation or released tools.

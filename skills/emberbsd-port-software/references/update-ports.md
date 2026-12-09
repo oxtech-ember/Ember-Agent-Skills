@@ -6,32 +6,26 @@ Apply the [shared dependency and contribution rules](shared-dependencies.md).
 The development environment coordinates the work.
 These Python tools do not call an LLM or replace pkgsrc.
 
-1. Identify the requested package set and target ABI.
-2. Save the baseline graph before changing recipes.
-3. Check current releases across direct, transitive, and build dependencies before adapting their shared recipes.
-4. Export evaluated candidate metadata with the Ports collector.
-5. Compare locks with the SDK planner.
-6. Run existing producers for ready nodes with the selected shared toolchain.
-7. Record explicit outcomes, logs, and output hashes.
-8. Inspect failures and repair the responsible shared recipe or consumer.
-9. Change the package revision only when the installed files change for that role and architecture.
-10. Review and test each repair before publication.
-11. Export changed inputs and make a new plan after each repair.
-12. Continue until the requested closure has the required evidence.
-13. Submit tested shared repairs through the authorized contribution channel.
+Goal: the requested package closure builds from current shared recipes and has the required evidence.
 
-Follow the [package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions).
-A revision change makes every build host build the package again.
-Use a conditional revision for a change to one role or one architecture.
-Keep the revision for test, documentation, license-text and alignment changes.
-Keep consumer revisions when the provider ABI is unchanged.
-For an external rebuild reason, add a comment on the revision line: the comment makes the package compile again.
-A comment in a shared makefile rebuilds nothing; its assignments and conditionals are inputs.
-A library update that keeps its interface rebuilds only that library.
-A new version of a package with an executable, such as `moc`, rebuilds its consumers.
+Done when each node of the closure has an explicit outcome, log, and output hash.
+Each repair has passed its checks and any required review.
+
+Order matters only here:
+
+- Save the baseline graph before you change recipes.
+- Check current releases of direct, transitive, and build dependencies before you adapt their shared recipes.
+- After each repair, export the changed inputs and make a new plan.
+- Publish only tested shared repairs, through the authorized contribution channel.
+
+Export evaluated candidate metadata with the Ports collector. Compare locks with the SDK planner.
+Run existing producers for ready nodes with the selected shared toolchain.
+Repair the responsible shared recipe or consumer for each failure.
+
+Change a package revision only when its installed files change; a revision change rebuilds the package on every host.
+The [Ports package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions) own the details and the reuse key.
 A required file is met when it exists.
 A required `lib*.so.MAJOR.MINOR` is also met by a `lib*.so.MAJOR` link to an equal or newer minor.
-The [reuse key](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/profiles/common-build-tools/cross/README.md#reuse-key) lists every input.
 
 Keep host tools and target packages in separate graph nodes.
 Use pkgsrc to evaluate dependencies and match versions.

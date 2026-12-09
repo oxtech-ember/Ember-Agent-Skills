@@ -10,14 +10,13 @@ Read [submission checks](references/submission-checks.md).
 Read [design principles](references/design-principles.md) before you change shared code.
 For GitHub, read [PR commands](references/github-pr.md).
 
-1. Identify the owner, accepted base, and actual submission channel.
-   Send shared dependency recipes and patches to Ports.
-2. Reproduce the problem and prepare a focused fix.
-3. Run the required checks on the proposed revision.
-4. Inspect the complete diff and preserve source attribution.
-5. Push an authorized topic branch or fork branch.
-6. Create or update the matching contribution.
-7. Report its returned URL and actual state.
+Goal: the authorized change is in the accepting project's channel, and its URL and actual state are reported.
+
+Done when the required checks pass on the proposed revision and the complete diff keeps source attribution.
+
+Identify the owner, accepted base, and actual submission channel first.
+Send shared dependency recipes and patches to Ports.
+Push an authorized topic branch or fork branch, then create or update the contribution.
 
 Apply the [regression test rule](https://github.com/oxtech-ember/EmberBSD/blob/main/CONTRIBUTING.md#regression-tests).
 

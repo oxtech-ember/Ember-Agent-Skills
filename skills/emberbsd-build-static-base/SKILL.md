@@ -10,12 +10,13 @@ Read [static build inputs](references/static-inputs.md).
 Read [archive checks](references/archive-checks.md).
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 
-1. Select a complete target compiler and runtime.
-2. Build complete host tools with the selected native compiler.
-3. Use separate static object and destination directories.
-4. Apply the owning reduced base profile and static link settings.
-5. Fix missing generation dependencies in OS make rules.
-6. Check the archive and candidate binaries before deployment.
+Goal: a static base set built with complete host tools and a complete target compiler and runtime.
+
+Done when the archive and candidate binaries pass their checks before deployment.
+
+Keep static objects and the destination in separate directories.
+Apply the owning reduced base profile and static link settings.
+Fix missing generation dependencies in OS make rules.
 
 Kernel compiler frontends alone cannot build a complete static base runtime.
 Keep normal file checks and `INSTALLSETS=base`.

@@ -12,12 +12,16 @@ Read [recipe checks](references/recipe-checks.md).
 For version or dependency migrations, read [modernization checks](references/modernization-checks.md).
 For a Ports update request, read [agent-driven updates](references/update-ports.md).
 
-1. Find the shared recipe, patch set, and affected consumers.
-2. Reproduce the issue through the real build or runtime path. Validate one pilot.
-3. Fix the owning source and add a causal regression for behavior changes.
-4. Build and test the affected dependency closure against independent results.
-5. Check installed consumers and package lifecycle operations.
-6. Prepare a focused change for review and authorized publication.
+Goal: a focused change to the shared recipe that builds and runs for the affected consumers.
+
+Done when:
+
+- for a repair, the real build or runtime path fails before the change and passes after it;
+- the affected dependency closure and installed consumers pass, including package lifecycle operations;
+- the diff is ready for review and authorized publication.
+
+Repair the shared recipe first, then adapt its consumers. Do not patch a copy in a consumer.
+Validate one pilot before you migrate many packages.
 
 Select versionless `PKGPATH` roots through the shared Ports graph. Read [package scope](references/package-scope.md).
 

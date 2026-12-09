@@ -10,12 +10,16 @@ Read [board evidence](references/board-evidence.md), including its DevBoards rou
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 For driver changes, follow the local ownership rules in board evidence; `emberbsd-contribute` provides additional design guidance.
 
-1. Record the exact board model, revision, firmware, and boot path.
-2. Compare the closest platform with vendor wiring and interface documents.
-3. Integrate drivers as passive attachments of the general-purpose kernel, DTS/ACPI, build outputs, and boot selection.
-4. Run common regressions and available device checks.
-5. Update the canonical DevBoards profile and its support limits.
-6. Record source, build, VM, and physical results separately.
+Goal: the general-purpose kernel runs the board through passive driver attachments, DTS or ACPI, and boot selection.
+
+Done when:
+
+- common regressions and the available device checks pass;
+- the canonical DevBoards profile states the support and its limits;
+- source, build, VM, and physical results are recorded separately.
+
+Record the exact board model, revision, firmware, and boot path first.
+Compare the closest platform with vendor wiring and interface documents.
 
 Do not add a board kernel configuration.
 A shared SoC does not prove peripheral support.
