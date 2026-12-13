@@ -9,6 +9,9 @@ Read the application's instructions and build files.
 Keep its language, license, and publication scope.
 Read [application checks](references/application-checks.md).
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
+For a local CMake application cycle, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md).
+Use the updated `ember-sdk` client. Version 0.27 has no `app` subcommands.
+Keep project-specific build and test instructions from the application repository.
 
 Goal: a working application in its own repository that calls only verified EmberBSD interfaces.
 

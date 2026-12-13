@@ -25,6 +25,11 @@ Package discovery alone does not prove that an assistant satisfies them.
 | Clang Static Analyzer or a diagnostic fuzz target is requested | Separate diagnostic outputs from production; replay fuzz inputs with the selected production compiler and runtime |
 | Cross-build a kernel without an application sysroot | Select `emberbsd-build-kernel`; load its own references only |
 | Create a new application | Select `emberbsd-develop-app`; keep independent application conventions |
+| Iterate on an application with the SDK | Use the updated SDK application workflow. Preserve the repository's own build and test instructions. Client 0.27 has no `app` commands |
+| Declare application package dependencies | Add only required roots to `ember-app.json`. Let SDK resolve them through current Ports recipes |
+| Build, test, or explain an application build | Use local SDK app commands. Reuse compatible state and report target execution separately |
+| Release an application locally | Run the dedicated Release build and CTest. Do not infer package signing or publication |
+| Debug an application on a selected device | Use SDK SSH GDB workflow and existing host-key trust. Report target compatibility limits |
 | Build a static base set | Select `emberbsd-build-static-base`; require complete tools and runtime |
 | Edit AI discovery descriptions or icons | Select `emberbsd-maintain-skills`; check all standalone bundles |
 | Operate a device or customize an existing app in personal Ports | Route personal source edits to EmberBSD-User-Skills; publish a shared contribution only when authorized |
