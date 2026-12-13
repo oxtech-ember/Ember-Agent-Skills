@@ -12,6 +12,7 @@ Use the client's catalog and plan to check availability, host, target/ABI, depen
 Confirm each required component and platform in the current catalog.
 Follow the owner's current support boundaries.
 The first-install shell bootstrap currently selects Darwin arm64 only.
+Use `/opt/emberbsd` as the default Darwin prefix.
 On Linux, check for a compatible installed prefix and published components.
 If no host bootstrap exists, follow the SDK [Linux bootstrap](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/linux-bootstrap.md).
 Acquire the initial native tools through Ports, then return to the client.
@@ -35,4 +36,5 @@ Share the native prefix and package cache across tasks.
 Keep one sysroot per target/ABI.
 Reuse the compatible host toolchain across targets.
 Use the client's supported operations for cache cleanup and component changes.
+For SDK copies and shared work paths, read [copy guidance](sdk-copy.md).
 Report installation separately from compiler, application, and device acceptance.

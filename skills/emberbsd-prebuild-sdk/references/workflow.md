@@ -35,8 +35,8 @@ For an existing target workspace, use `--adopt`:
 ```
 
 `--adopt` creates an alias without relocating outputs.
-Keep canonical paths until relocation is supported.
-The manifest declares the target; the alias and host architecture do not.
+Follow the [SDK copy procedure](sdk-copy.md) for native tools.
+Read the target from the manifest.
 Inspect unknown legacy targets without rewriting their context.
 Read the SDK migration boundary before changes.
 The builder requires a matching declared target.
@@ -62,9 +62,8 @@ Repair missing selectors or tools in SDK/Ports with refusal tests.
 Host system ABI headers and libraries are allowed for native tools only.
 Keep them outside target searches.
 
-Use shared objects and packages for each target ABI.
-Place task configurations inside the shared build tree for their target ABI.
-Keep incompatible ABIs separate.
+Share compatible packages and objects per target ABI.
+Keep project work directories separate.
 Each developer maintains one current sysroot per target ABI.
 Build a stale sysroot's replacement alongside it.
 Replace the old sysroot after acceptance.
