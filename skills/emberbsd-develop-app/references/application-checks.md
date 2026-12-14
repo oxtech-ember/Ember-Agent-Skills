@@ -39,6 +39,8 @@ Keep standalone UI applications in their own repository or [Examples](https://gi
 Keep common build orchestration, sysroots, and release kits in SDK.
 Keep application code and documentation in the owning application repository.
 
+For SDK command availability, dependency preparation, offline iteration, and device-debug limits, read [SDK application client](sdk-application-client.md).
+
 Verify [SDK](https://github.com/oxtech-ember/EmberBSD-SDK) and [Runtime](https://github.com/oxtech-ember/EmberBSD-Runtime) implementations before use.
 Planned Wasm formats and hardware adapters supply no executable interface.
 Project names do not establish an `ember` command or MCP server.

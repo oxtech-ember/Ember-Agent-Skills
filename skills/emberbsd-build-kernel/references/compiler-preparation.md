@@ -1,7 +1,7 @@
 # Prepare the compiler
 
 Read the SDK [first installation](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/bootstrap-client.md)
-and [component client](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client.md) procedures.
+and [component client index](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client.md#topics).
 Inspect an existing prefix and the authenticated catalog and client plan before compiling.
 Reuse compatible installed tools, then install matching signed binaries.
 Build only missing components. A network, signature, or integrity error does not permit source fallback.

@@ -9,9 +9,8 @@ Read the application's instructions and build files.
 Keep its language, license, and publication scope.
 Read [application checks](references/application-checks.md).
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
-For CMake, Meson, Cargo, Go or Python applications, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md).
-Check `ember-sdk app --help`. For 0.27, use the source client procedure in that guide.
-Prepare missing dependencies once. Reuse the build directory and select the device explicitly.
+For CMake, Meson, Cargo, Go or Python applications, read the [SDK application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client).
+Read [SDK client and debug limits](references/sdk-application-client.md).
 Report cross-compiled tests separately from tests that ran.
 Keep project-specific build and test instructions from the application repository.
 
@@ -22,6 +21,7 @@ Record host results and target results separately.
 
 Start from a matching public example. Reuse current Ports dependencies.
 Verify each required interface in source or a released tool.
+Check the [SDK client index](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client.md#topics) for signed client and package procedures.
 
 SDK provides workspace tools. Stable application contracts and Runtime remain separate work.
 Call APIs confirmed in current implementation or released tools.

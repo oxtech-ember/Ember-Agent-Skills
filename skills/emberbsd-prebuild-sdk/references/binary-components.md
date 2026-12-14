@@ -1,7 +1,7 @@
 # Install SDK components
 
 Read the SDK's [first installation](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/bootstrap-client.md)
-and [component client](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client.md) procedures.
+and [component client index](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/sdk-client.md#topics).
 Use the public HTTPS catalog at [emberbsd-pkg.oxteam.me](https://emberbsd-pkg.oxteam.me/current.p7m).
 The publisher uses S3; consumers need no storage credentials or AWS CLI.
 
