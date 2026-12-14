@@ -29,6 +29,7 @@ Package discovery alone does not prove that an assistant satisfies them.
 | Declare application package dependencies | Add only required roots to `ember-app.json`. Let SDK resolve them through current Ports recipes |
 | Build or test an application | Use `app deps` once, then local SDK app commands. CMake/Meson always use SDK ccache; Cargo/Go use `app vendor` before locked offline builds |
 | Iterate after dependency preparation | Reuse compatible local state; app builds do not download dependencies or clone sources |
+| Refresh a Cargo or Go project with an existing `vendor/` | Check client support. Protect local edits. Explain the single previous tree and the 0.29 restriction. |
 | Request on-device SDK debugging | State that `app debug` and a remote debugger are unavailable. Offer remote `app run` and local `app symbolize` for address resolution |
 | Release an application locally | Run the dedicated Release build and CTest. Do not infer package signing or publication |
 | Resolve an application address | Use `app symbolize` with the matching local debug build. Do not claim it attaches a debugger to the device |
