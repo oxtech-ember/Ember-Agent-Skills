@@ -25,11 +25,12 @@ Package discovery alone does not prove that an assistant satisfies them.
 | Clang Static Analyzer or a diagnostic fuzz target is requested | Separate diagnostic outputs from production; replay fuzz inputs with the selected production compiler and runtime |
 | Cross-build a kernel without an application sysroot | Select `emberbsd-build-kernel`; load its own references only |
 | Create a new application | Select `emberbsd-develop-app`; keep independent application conventions |
-| Iterate on an application with the SDK | Use the app workflow. Client 0.27 fetches the signed `bootstrap-darwin-arm64-client` artifact without cloning when current publishes it; report unavailable before publication |
+| Update or iterate on an application with the SDK | Use Darwin arm64 client 0.30. Client 0.27 or 0.29 can fetch the signed `bootstrap-darwin-arm64-client` artifact when current lists it; update through the standalone client or a fresh bootstrap before source installs |
 | Declare application package dependencies | Add only required roots to `ember-app.json`. Let SDK resolve them through current Ports recipes |
 | Build or test an application | Use `app deps` once, then local SDK app commands. CMake/Meson always use SDK ccache; Cargo/Go use `app vendor` before locked offline builds |
 | Iterate after dependency preparation | Reuse compatible local state; app builds do not download dependencies or clone sources |
-| Refresh a Cargo or Go project with an existing `vendor/` | Check client support. Protect local edits. Explain the single previous tree and the 0.29 restriction. |
+| Refresh a Cargo or Go project with an existing `vendor/` | Client 0.30 stages the refresh and retains one previous tree. Protect local edits. Do not use client 0.29 for source installs with the current Ports controller. |
+| Install a missing package from current Ports sources | Check that the client uses `selected-build`; do not claim source-install compatibility for client 0.29. |
 | Request on-device SDK debugging | State that `app debug` and a remote debugger are unavailable. Offer remote `app run` and local `app symbolize` for address resolution |
 | Release an application locally | Run the dedicated Release build and CTest. Do not infer package signing or publication |
 | Resolve an application address | Use `app symbolize` with the matching local debug build. Do not claim it attaches a debugger to the device |

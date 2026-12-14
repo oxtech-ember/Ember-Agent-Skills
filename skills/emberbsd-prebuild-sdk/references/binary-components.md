@@ -20,15 +20,19 @@ The client's configured source path uses a prepared native prefix; it does not b
 
 Reuse compatible installed components first.
 Then install matching signed binaries through the client.
+Client 0.29 does not match the current Ports source-install interface.
+Update through the signed standalone client or install a fresh bootstrap in a new empty prefix.
+Use the SDK [application workflow](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/applications.md#use-the-published-client) for exact steps.
+Darwin arm64 client 0.30 uses the Ports `selected-build` source-install command.
+
 Build missing packages through the client's configured Ports source path.
 Use the [workspace workflow](workflow.md) when source preparation or a sysroot build is necessary.
 Report signature, integrity, and network failures distinctly; repair them before continuing binary installation.
 Keep signature and integrity checks enabled.
 
-Install the compiler set with `ember-sdk install --set sdk-c --target TARGET`.
-The client refuses a published set that has no packages; build that set through the configured Ports source path.
-The set also installs ccache. Clang cross builds in the Ports source path compile through it and fail without it.
-After updating Ports, run `ember-sdk install --set sdk-c` on an existing host.
+Check the current signed catalog and plan before you select a compiler set.
+Do not assume that the channel publishes `sdk-c` for the requested target.
+Build missing components through the selected source path when the task requires them.
 
 The first build after the change rebuilds once.
 
