@@ -10,18 +10,24 @@ rg -n "$dependency" "$ports/pkgsrc" "$ports/profiles" "$ports/probes"
 ```
 
 Select current stable upstream or a justified supported LTS release.
-Record release date, source revision, original URL, SHA256, and patch authorship.
+Record the release date, source revision, original URL, SHA256, and patch authorship.
 Verify archives before extraction.
 Investigate changed hashes instead of replacing expected values without evidence.
 Preserve licenses and required private-fork backends.
 Use ordinary pkgsrc recipes, staging, and package tools.
 
-Let `cross-bulk.sh` share the CPUs through its one [jobserver](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/package-selection.md#shared-jobserver-and-link-slots).
+Let `cross-bulk.sh` share the CPUs through its one [jobserver](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/profiles/common-build-tools/cross/docs/bulk-build.md).
 Set `MAKE_JOBS_SAFE=no` or a `MAKE_JOBS.<PKGPATH>` cap only for a measured recipe fault.
 Coordinate access to a shared build host.
 Use new outputs after compiler or configuration changes.
 Keep actual exit statuses.
 A failed build, skipped test, or success stub establishes no pass.
+
+For ordinary iterations, rebuild only the affected stage and reuse results with matching input keys.
+Prepare dependencies or rebuild the graph only when their inputs change.
+Run target checks when the changed behavior needs target execution.
+Complete package lifecycle and affected consumer checks when changes alter package contents,
+dependency behavior, ABI, or release inputs. Keep release acceptance separate from local iteration.
 
 | Change | Required evidence |
 | --- | --- |

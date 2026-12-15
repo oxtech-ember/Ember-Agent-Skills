@@ -32,7 +32,7 @@ A compiler environment variable does not select every nested tool.
 Kernel-only builds use the owning producer's target inputs without an application sysroot.
 Application builds additionally require target headers, libc, CRT, and the selected runtime.
 Compiler choice alone does not establish C++ ABI compatibility.
-Use the SDK's shared CPU capacity for jobs, with an explicit developer override.
+Use the SDK and Ports shared job budget for parallel work.
 Use the shared object tree and keep incompatible configurations separate.
 Reuse exports and installed tools when their [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) matches.
 Reuse their existing matching evidence.

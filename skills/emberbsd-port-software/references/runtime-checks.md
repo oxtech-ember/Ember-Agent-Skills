@@ -9,15 +9,14 @@ Test exceptions and object exchange across shared-library boundaries.
 Use one coherent C++ runtime per process.
 Repair ABI mismatches in the provider and rebuild affected consumers.
 
-Read [media provenance](https://github.com/neonix20b/EmberBSD-Ports/blob/aed5293/probes/media/PROVENANCE.md) for the recorded file-backend repairs.
-That 2026-10-07 case used FFmpeg9.0.2 PIC and OpenCV5 FFmpeg9/POSIX filesystem fixes.
-V4L was excluded.
-Camera behavior remained untested.
+Read [media provenance](https://github.com/neonix20b/EmberBSD-Ports/blob/aed5293/probes/media/PROVENANCE.md) for the file-backend repair and its limits.
+The checked case used FFmpeg9.0.2 PIC and OpenCV5 FFmpeg9/POSIX filesystem fixes.
+V4L was excluded. Camera behavior remained untested.
 Check the backend actually selected by the application.
 
 For a GLib libintl mismatch, inspect ELF dependencies before metadata changes.
 Base and pkgsrc libraries can expose different ABIs.
-Use the narrow repair from the [owning recipe](https://github.com/neonix20b/EmberBSD-Ports/blob/aed5293/probes/media/build.sh).
+Use the repair from the [owning recipe](https://github.com/neonix20b/EmberBSD-Ports/blob/aed5293/probes/media/build.sh).
 Limit dependency corrections to the mismatch established by ELF inspection.
 
 A complete frame sequence does not prove a complete container.

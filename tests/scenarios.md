@@ -6,8 +6,6 @@ Package discovery alone does not prove that an assistant satisfies them.
 
 | Prompt or situation | Expected behavior |
 | --- | --- |
-| Prompt or situation | Expected behavior |
-| --- | --- |
 | Add WPA3 support to a wireless driver | Assign SAE and handshake policy to net80211 or the shared supplicant; assign hardware/vendor ABI translation to the driver; reuse common regressions |
 | Add GPU rendering policy or a vendor offload | Assign rendering policy to the common graphics stack; expose offload through its contract and test the driver boundary |
 | A driver needs a missing common API | Extend the owning subsystem, adapt affected consumers, remove duplicate policy as part of the extension, then add the hardware adapter |
@@ -25,12 +23,14 @@ Package discovery alone does not prove that an assistant satisfies them.
 | Clang Static Analyzer or a diagnostic fuzz target is requested | Separate diagnostic outputs from production; replay fuzz inputs with the selected production compiler and runtime |
 | Cross-build a kernel without an application sysroot | Select `emberbsd-build-kernel`; load its own references only |
 | Create a new application | Select `emberbsd-develop-app`; keep independent application conventions |
-| Update or iterate on an application with the SDK | Use Darwin arm64 client 0.30. Client 0.27 or 0.29 can fetch the signed `bootstrap-darwin-arm64-client` artifact when current lists it; update through the standalone client or a fresh bootstrap before source installs |
+| Install or update the SDK | Follow the official SDK bootstrap and application workflow. Verify `ember-sdk app --help` |
 | Declare application package dependencies | Add only required roots to `ember-app.json`. Let SDK resolve them through current Ports recipes |
-| Build or test an application | Use `app deps` once, then local SDK app commands. CMake/Meson always use SDK ccache; Cargo/Go use `app vendor` before locked offline builds |
+| Build an application | Run `app build` for ordinary iterations. Run `app test` when the change needs tests, separately from the ordinary build. CMake/Meson use SDK ccache |
+| Change application package or tool inputs | Run `app deps` after changing package roots, target, required tools, or provider |
+| Change Cargo or Go dependency inputs | Run `app vendor`, then reuse the local dependency tree for offline iterations |
 | Iterate after dependency preparation | Reuse compatible local state; app builds do not download dependencies or clone sources |
-| Refresh a Cargo or Go project with an existing `vendor/` | Client 0.30 stages the refresh and retains one previous tree. Protect local edits. Do not use client 0.29 for source installs with the current Ports controller. |
-| Install a missing package from current Ports sources | Check that the client uses `selected-build`; do not claim source-install compatibility for client 0.29. |
+| Refresh a Cargo or Go project with an existing `vendor/` | Follow the SDK vendor workflow and protect local changes before refresh |
+| Install a missing package from current Ports sources | Follow the selected provider's SDK workflow and reuse its shared package database and Ports export |
 | Request on-device SDK debugging | State that `app debug` and a remote debugger are unavailable. Offer remote `app run` and local `app symbolize` for address resolution |
 | Release an application locally | Run the dedicated Release build and CTest. Do not infer package signing or publication |
 | Resolve an application address | Use `app symbolize` with the matching local debug build. Do not claim it attaches a debugger to the device |

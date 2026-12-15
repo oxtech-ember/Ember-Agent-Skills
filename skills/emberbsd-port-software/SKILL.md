@@ -25,8 +25,8 @@ Validate one pilot before you migrate many packages.
 
 Select versionless `PKGPATH` roots through the shared Ports graph. Read [package scope](references/package-scope.md).
 
-Cross-build on host; run target programs on VM or board.
-Use the shared `cross-bulk.sh` jobserver for parallelism.
+Cross-build on the host. Run target programs on a VM or board when needed.
+Use the shared `cross-bulk.sh` [jobserver](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/profiles/common-build-tools/cross/docs/bulk-build.md) for parallelism.
 Select tools by the [SDK tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md). Repair missing tools in SDK or Ports.
 For runtime failures, read [runtime checks](references/runtime-checks.md).
 For known failures, read the matching [compatibility case](references/compatibility-cases.md).

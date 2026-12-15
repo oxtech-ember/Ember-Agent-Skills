@@ -5,9 +5,9 @@ Use a current, newly prepared SDK with the shared layout.
 After copying, run `bin/ember-sdk installed` once at the new path.
 Then use that prefix's own `bin/ember-sdk`.
 
-The signed Darwin bootstrap uses the same layout and defaults to `/opt/emberbsd`.
-The SDK copy procedure does not promise relocation of older releases, including Darwin 0.27.
-Keep an older release at its current path or install a fresh current bootstrap.
+The official bootstrap selects the installation prefix and workspace layout.
+Legacy archives may have different relocation limits.
+Keep an unqualified archive at its current path or install a fresh bootstrap.
 Do not move package databases while SDK processes use them.
 
 Keep project sources outside the SDK prefix.

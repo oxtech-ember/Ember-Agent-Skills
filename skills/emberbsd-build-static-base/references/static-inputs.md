@@ -18,7 +18,7 @@ Regenerate `makewrapper` for that configuration.
 Inspect its actual TOOLDIR.
 Retain the complete tool set for this build.
 
-Check these historical generation failures in current OS make rules.
+Check these known generation failures against current OS make rules.
 
 | Component | Input |
 | --- | --- |

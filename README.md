@@ -2,7 +2,7 @@
 
 Task-specific instructions for AI agents working on [EmberBSD](https://github.com/oxtech-ember/EmberBSD).
 The package uses [Agent Plugins](https://agent-plugins.org/) and [Agent Skills](https://agentskills.io/specification).
-Version **0.4.47** contains nine independently installable skills.
+Version **0.4.48** contains nine independently installable skills.
 
 Read the [EmberBSD Developer Guide](https://github.com/oxtech-ember/EmberBSD-Docs/blob/main/README.md)
 for architecture, module boundaries and configuration.
@@ -42,7 +42,7 @@ Independent applications keep their own conventions, language, license, and publ
 Keep the application's existing instructions when you install skills.
 
 Reuse one current Ports recipe and patch set for each shared dependency.
-Package revisions follow the [Ports revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/README.md#package-revisions).
+Package revisions follow the [Ports revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports/package-revisions.md).
 Reuse of builds, stages, and evidence follows the SDK [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
 Select tools, components and sysroots by the SDK [tool selection policy](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/tool-selection.md).
 Include direct, transitive, and build dependencies when checking versions and affected consumers.
