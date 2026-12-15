@@ -1,43 +1,38 @@
 # Update Ports with a coding agent
 
-Use the [Ports update procedure](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports.md).
-Use the [SDK planner](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/ports-plan.md) for graph and result contracts.
+Start with the [Ports update procedure](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports.md).
 Apply the [shared dependency and contribution rules](shared-dependencies.md).
-The development environment coordinates the work.
-These Python tools do not call an LLM or replace pkgsrc.
 
-Goal: the requested package closure builds from current shared recipes and has the required evidence.
+## Change a package
 
-Done when each node of the closure has an explicit outcome, log, and output hash.
-Each repair has passed its checks and any required review.
+1. Select the affected roots, target and ABI. Keep host tools and target packages in separate graph nodes.
+2. Check current releases and consumers before changing a shared recipe or provider.
+3. Reuse the [shared export](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/pkgsrc-export.md)
+   and the existing build state. Refresh the affected stage when its inputs change.
+4. Run the [SDK selection](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/package-selection.md)
+   with the selected toolchain. Check the changed behavior and its affected consumers.
 
-Order matters only here:
+Use the [package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports/package-revisions.md)
+when installed output changes. Check provider ABI changes with `scripts/compare-built-providers.py`.
+Before you push a revision change, run `scripts/check-cross-revisions.py pkgsrc --base origin/main`.
+Other hosts can reuse a matching signed archive.
 
-- Save the baseline graph before you change recipes.
-- Check current releases of direct, transitive, and build dependencies before you adapt their shared recipes.
-- After each repair, export the changed inputs and make a new plan.
-- Publish only tested shared repairs, through the authorized contribution channel.
+## Compare a complete update
 
-Export evaluated candidate metadata with the Ports collector. Compare locks with the SDK planner.
-Run existing producers for ready nodes with the selected shared toolchain.
-Repair the responsible shared recipe or consumer for each failure.
+For a coordinated profile update, follow the [daily wave](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports/daily-wave.md).
+When the task requires a graph comparison, preserve the baseline before editing.
+Export evaluated metadata with the Ports collector. Compare locks with the
+[SDK planner](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/ports-plan.md).
+Replan changed inputs. Keep the outcome, log and output hash for each completed node.
+Preserve failure evidence. Reuse existing verification for a matching
+[input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md).
 
-Change a package revision only when its installed files change; a revision change rebuilds the package on every host.
-Bump a consumer revision only for a removed provider SONAME; `scripts/compare-built-providers.py` reports it.
-Run `scripts/check-cross-revisions.py pkgsrc --base origin/main` before you push a revision change.
-The [Ports package revision rules](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports/package-revisions.md) own the details and the reuse key.
-Build upstream updates in the [daily wave](https://github.com/oxtech-ember/EmberBSD-Ports/blob/main/docs/update-ports.md#daily-upstream-wave), not one at a time.
-A required file is met when it exists.
-A required `lib*.so.MAJOR.MINOR` is also met by a `lib*.so.MAJOR` link to an equal or newer minor.
+## Report and publish
 
-Keep host tools and target packages in separate graph nodes.
-Use pkgsrc to evaluate dependencies and match versions.
-Preserve baseline locks and failed results.
-Reuse an artifact when its [input key](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/input-keys.md) matches; reuse its recorded verification.
-Record producer failure as failure, even when an older output exists.
-Repair failed behavior while preserving test strength and current shared dependencies.
-Report artifact completion separately from installed behavior and hardware checks.
-Report an unsubmitted repair explicitly when publication is not authorized.
+Record producer failures even when an older output exists.
+Distinguish built artifacts, installation, application behavior and device checks.
+Publish tested shared repairs through the authorized contribution channel.
+Report any unsubmitted repair when publication is outside the task.
 
 For a release, follow the [SDK release procedure](https://github.com/oxtech-ember/EmberBSD-SDK/blob/main/docs/release-tags.md).
 Prepare the source `EMBER_VERSION` and source manifest before building.
